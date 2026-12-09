@@ -1,0 +1,3 @@
+document.getElementById("scene-config").textContent="{\"subject\":\"Ashapuri\",\"gamma\":0.94,\"framing\":[3.56,3.44],\"views\":{\"front\":{\"azimuth\":-0.3,\"elevation\":0.12,\"zoom\":1.0,\"target\":[0.04418,0.06493,-0.04145]},\"corner\":{\"azimuth\":0.55,\"elevation\":0.26,\"zoom\":1.05,\"target\":[0.08271,0.2105,-0.08088]},\"base\":{\"azimuth\":-0.89,\"elevation\":0.6,\"zoom\":1.77,\"target\":[0.11709,-0.13271,-0.5865]}},\"minElevation\":-0.11}";
+document.getElementById("ashapuri-triangles").textContent="510,359 triangles";
+document.getElementById("ashapuri-texture").textContent="4K texture atlas";

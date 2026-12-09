@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f0e3">
+  <meta name="author" content="Amit Kumar Biswal">
+  <meta name="description" content="Explore the Bhojeshwar Mahadev Temple digital twin through guided views, site history and a field record.">
+  <title>Bhojeshwar Mahadev Temple | Heritage Digital Twins</title>
+  <link rel="icon" href="assets/temple-mark.png" type="image/png">
+  <link rel="stylesheet" href="style.css?v=welcome-1">
+  <script src="assets/model-info.js" defer></script>
+  <script src="site.js?v=exhibition-1" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-viewer-background>Skip to content</a>
+  <header class="site-header" data-viewer-background>
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html" aria-label="Heritage Digital Twins, home"><span class="temple-mark" aria-hidden="true"></span><span>Heritage <strong>Digital Twins</strong></span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="bhojpur.html" aria-current="page">Bhojpur</a>
+        <a href="ashapuri.html">Ashapuri</a>
+        <a class="nav-review" href="#contact">Project enquiries <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="monument-hero bhojpur-hero" data-viewer-background>
+      <div class="wrap monument-hero-grid">
+        <div>
+          <p class="hero-place"><span lang="hi">भोजपुर</span><span>Bhojpur, Raisen district</span></p>
+          <h1>Bhojeshwar<em>Mahadev Temple</em></h1>
+          <p class="artifact-intro">Above the Betwa River stands Raja Bhoj’s ambitious, unfinished Shiva temple. Its stone sanctuary remains a living place of worship.</p>
+          <div class="hero-actions"><a class="button button-earth" href="#explore" data-open-twin>Explore the digital twin <span aria-hidden="true">↓</span></a></div>
+          <dl class="hero-facts">
+            <div><dt>Site period</dt><dd>11th century</dd></div>
+            <div><dt>Digital twin coverage</dt><dd>Temple exterior and platform</dd></div>
+          </dl>
+        </div>
+        <figure class="monument-photo"><img src="assets/hero.webp" alt="Aerial view of the Bhojeshwar Temple and forecourt" width="1920" height="1080" fetchpriority="high"><figcaption>Forecourt and sanctuary · Aerial field image</figcaption></figure>
+      </div>
+    </section>
+    <div class="exhibit-nav" data-viewer-background>
+      <nav class="wrap" aria-label="On this page"><a href="#explore">Digital twin</a><a href="#history">Site history</a><a href="#dimensions">Dimensions</a><a href="#record">Field record</a></nav>
+    </div>
+    <section class="wrap tour-section" id="explore" aria-labelledby="viewer-title">
+      <header class="section-head" data-viewer-background>
+        <div><p class="eyebrow">Interactive digital twin</p><h2 id="viewer-title">Explore the temple exterior</h2></div>
+        <p>Walk the site through four viewpoints. Inspect the sanctuary and doorway, and use the dimension tools to compare their size.</p>
+      </header>
+      <div class="tour-grid">
+        <section id="viewer-frame" class="viewer-frame" aria-label="Bhojeshwar Temple exterior interactive viewer">
+          <div class="viewer-titlebar"><strong>Bhojeshwar Temple exterior</strong><span>Photogrammetry</span></div>
+          <div id="controls" class="toolbar" role="group" aria-label="Model controls" hidden>
+            <div class="toolbar-actions">
+              <div class="zoom" role="group" aria-label="Zoom controls">
+                <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+                <output id="zoom-value" aria-label="Zoom level">100%</output>
+                <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              </div>
+              <button id="reset" type="button" class="tool-button">Reset view</button>
+            </div>
+            <div class="toolbar-actions">
+              <button id="dimension-toggle" type="button" class="tool-button" aria-expanded="false" aria-controls="dimension-controls">Dimensions</button>
+              <button id="expand" type="button" class="tool-button expand" aria-expanded="false" aria-controls="viewer-frame">Expand view</button>
+            </div>
+          </div>
+          <div id="dimension-controls" class="dimension-controls" hidden>
+            <div class="dimension-choices" role="group" aria-label="Dimension tools">
+              <button type="button" class="tool-button" data-dimension="sanctum" aria-pressed="false">Sanctuary</button>
+              <button type="button" class="tool-button" data-dimension="entrance" aria-pressed="false">Doorway</button>
+              <button id="measure-points" type="button" class="tool-button" aria-pressed="false">Measure two points</button>
+              <button id="clear-measure" class="tool-button" type="button" hidden>Clear points</button>
+              <button id="parallel-view" type="button" class="tool-button" aria-pressed="false" title="Orthographic view keeps the same scale at every depth">Parallel view</button>
+              <label class="dimension-unit">Units
+                <select id="dimension-unit" class="tool-button"><option value="cm">Centimetres (cm)</option><option value="m">Metres (m)</option></select>
+              </label>
+            </div>
+            <span id="dimension-result" role="status"></span>
+          </div>
+          <div class="viewport" data-state="preview">
+            <canvas id="scene" data-subject="Bhojeshwar Temple exterior" aria-label="Bhojeshwar Temple exterior. Arrow keys rotate, plus and minus zoom, zero resets." tabindex="0" hidden></canvas>
+            <canvas id="dimension-overlay" aria-hidden="true" hidden></canvas>
+            <div id="scale-bar" class="scale-bar" aria-label="Scale at the centre of the view" hidden><span></span><i></i></div>
+            <img id="still" src="assets/preview-front.webp" alt="Digital twin preview of Bhojeshwar Temple exterior" width="1320" height="900" loading="lazy">
+            <div class="scene-entry" id="scene-entry">
+              <button id="start-model" class="button button-gold" type="button" data-packet="assets/scene-data.js" hidden>Load digital twin <span aria-hidden="true">↗</span></button>
+              <noscript><p>Enable JavaScript to load the digital twin.</p></noscript>
+            </div>
+            <p id="status" role="status" hidden></p>
+          </div>
+        </section>
+        <aside class="viewer-sidebar" aria-label="Digital twin guide" data-viewer-background>
+          <section class="guide" aria-labelledby="viewpoint-title">
+            <h3 id="viewpoint-title">Choose a viewpoint</h3>
+            <div class="presets" role="group" aria-label="Model viewpoints">
+            <button class="preset" type="button" data-view="front" data-note="The main stairs rise to a broad stone forecourt." aria-pressed="true"><img src="assets/thumb-front.webp" data-preview="assets/preview-front.webp" alt="" width="192" height="126" loading="lazy"><strong>Front approach</strong></button>
+            <button class="preset" type="button" data-view="doorway" data-note="Figures and bands of ornament frame the tall sanctuary entrance." aria-pressed="false"><img src="assets/thumb-doorway.webp" data-preview="assets/preview-doorway.webp" alt="" width="192" height="126" loading="lazy"><strong>Carved doorway</strong></button>
+            <button class="preset" type="button" data-view="rear" data-note="Projecting blind balconies and courses of large stone blocks." aria-pressed="false"><img src="assets/thumb-rear.webp" data-preview="assets/preview-rear.webp" alt="" width="192" height="126" loading="lazy"><strong>Rear wall</strong></button>
+            <button class="preset" type="button" data-view="top" data-note="Compare the square sanctuary and the platform extending west." aria-pressed="false"><img src="assets/thumb-top.webp" data-preview="assets/preview-top.webp" alt="" width="192" height="126" loading="lazy"><strong>Overhead</strong></button>
+            </div>
+            <p class="view-note" id="view-note" aria-live="polite">The main stairs rise to a broad stone forecourt.</p>
+            <a class="details-link" href="#dimensions">Read the published dimensions ↓</a>
+          </section>
+          <section class="viewer-help" aria-labelledby="viewer-help-title">
+            <h3 id="viewer-help-title">How to interact</h3>
+            <p id="help">
+              <span><strong>Rotate</strong> by dragging the model.</span>
+              <span><strong>Zoom</strong> with + / − or a two-finger pinch.</span>
+              <span><strong>Pan</strong> by holding Shift while dragging.</span>
+              <span>With the model focused, use the arrow keys to rotate and <kbd>0</kbd> to reset.</span>
+            </p>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <section class="story" id="history" aria-labelledby="history-title" data-viewer-background>
+      <div class="wrap story-grid">
+        <figure class="story-photo"><img src="assets/entrance.webp" alt="The carved sanctuary entrance seen from the forecourt" width="1080" height="1440" loading="lazy"><figcaption>The entrance to the garbhagriha, or sanctum, at Bhojpur.</figcaption></figure>
+        <div class="story-text">
+          <p class="eyebrow">Bhojpur · Site history</p><h2 id="history-title">An unfinished temple on the Betwa</h2>
+          <p>The temple was commissioned under Raja Bhoj of the Paramara dynasty in the 11th century. A square sanctuary rises above the stone platform. Its lofty entrance frames a chamber with four columns and a monumental Shiva lingam.</p>
+          <p>The working drawings cut into nearby rock show how the builders planned columns, doorways and other parts of the complex. Unused masonry and the remains of an earthen ramp preserve more evidence of the construction process.</p>
+          <p class="historical-note">The sanctuary is still used for worship. India submitted the temple to the UNESCO World Heritage Tentative List in 2024. <a href="https://whc.unesco.org/en/tentativelists/6733/">Read India’s submission</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap record-section" id="dimensions" aria-labelledby="dimension-heading" data-viewer-background>
+      <div><p class="eyebrow">Architecture and measurement</p><h2 id="dimension-heading">Published dimensions</h2>
+        <dl class="historic-measures">
+          <div><dt>Sanctuary exterior</dt><dd id="sanctum-size">20.1 m × 20.1 m</dd><dd class="dimension-cm">2,010 cm × 2,010 cm</dd></div>
+          <div><dt>Doorway width</dt><dd id="entrance-size">15 ft (≈ 4.6 m)</dd><dd class="dimension-cm">Approx. 457 cm</dd></div>
+          <div><dt>Interior columns</dt><dd>12 m high</dd><dd class="dimension-cm">1,200 cm</dd></div>
+          <div><dt>Shiva lingam</dt><dd>Approx. 2.3 m high</dd><dd class="dimension-cm">Approx. 230 cm</dd></div>
+        </dl>
+        <p class="source-links"><a href="https://whc.unesco.org/en/tentativelists/6733/">India’s UNESCO Tentative List submission</a> · <a href="https://ignca.gov.in/Asi_data/21765.pdf">ASI conservation record</a></p>
+      </div>
+      <div class="record-notes">
+        <h3>Reading the 3D scale</h3><p>Use <strong>Units</strong> to switch between centimetres and metres. The scale bar and point-to-point tool use the published 20.1 m sanctuary side matched to the mesh. The doorway guide displays its published width. Guide placement and free measurements are approximate.</p>
+        <p>In perspective, the scale bar applies at the depth of the view centre. Use <strong>Parallel view</strong> to keep scale consistent across depth. The column and lingam dimensions are published context for the interior.</p>
+      </div>
+    </section>
+    <section class="field-section" id="record" aria-labelledby="record-title" data-viewer-background>
+      <div class="wrap field-grid">
+        <div class="record-text">
+          <p class="eyebrow">Documentation</p><h2 id="record-title">Bhojpur field record</h2>
+          <p id="model-revision">Detail from handheld photographs informs the doorway texture on the cleaned aerial mesh.</p>
+          <dl class="field-facts">
+            <div><dt>Capture</dt><dd>Drone footage and handheld photography</dd></div>
+            <div><dt>Digital twin</dt><dd id="model-specification">Textured exterior mesh</dd></div>
+            <div><dt>Coverage</dt><dd>Temple exterior and raised platform. Limited sightlines into the sanctum.</dd></div>
+          </dl>
+        </div>
+        <figure class="field-photo"><img src="assets/bhojpur-masonry.webp" alt="A projecting balcony in the stone exterior, photographed by drone at Bhojpur" width="1240" height="700" loading="lazy"><figcaption>Projecting balcony · Aerial field image</figcaption></figure>
+      </div>
+    </section>
+    <section class="wrap onward" data-viewer-background><a href="index.html#explore">← Back to the collection</a><a href="ashapuri.html">Continue to Ashapuri Temple Complex →</a></section>
+    <script id="scene-config" type="application/json"></script>
+    <script id="geometry" type="application/octet-stream"></script>
+    <script id="texture" type="application/octet-stream"></script>
+  </main>
+  <footer class="site-footer" data-viewer-background>
+    <section class="wrap contact-block" id="contact" aria-labelledby="contact-title">
+      <div>
+        <p class="eyebrow">Project enquiries</p>
+        <h2 id="contact-title">Bring any heritage site online.</h2>
+        <p>Work with Amit Kumar Biswal on field capture, heritage digital twins, artifact digitisation or an interactive exhibition.</p>
+      </div>
+      <div class="contact-links">
+            <a href="mailto:amitbiswal.academia@gmail.com?subject=Heritage%20digital%20twin%20project%20enquiry"><span class="contact-icon" aria-hidden="true">✉</span><span><strong>Email Amit</strong><small>amitbiswal.academia@gmail.com</small></span><span class="link-arrow" aria-hidden="true">↗</span></a>
+        <a href="tel:+917008533101"><span class="contact-icon" aria-hidden="true">☎</span><span><strong>Call Amit</strong><small>+91 70085 33101</small></span><span class="link-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <div class="wrap footer-main">
+      <div><h3>Amit Kumar Biswal</h3><p>Cartography, field capture and 3D heritage documentation</p></div>
+      <div>
+        <h3>Official visitor information</h3>
+        <div class="tourism-logos">
+          <a href="https://www.incredibleindia.gov.in/en/madhya-pradesh/bhopal/bhojeshwar-temple" aria-label="Incredible India visitor information"><img class="india-logo" src="assets/incredible-india.svg" alt="Incredible India" width="387" height="72"></a>
+          <a href="https://www.mptourism.com/bhojpur-ancient-shiva-temple-near-bhopal.html" aria-label="Madhya Pradesh Tourism visitor information"><img class="mp-logo" src="assets/mp-tourism.webp" alt="Madhya Pradesh Tourism" width="208" height="226"></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap footer-bottom"><p>© 2026 Amit Kumar Biswal. Original field imagery and 3D reconstructions.</p><p>Independent heritage documentation</p><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>

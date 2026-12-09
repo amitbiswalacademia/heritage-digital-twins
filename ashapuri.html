@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f0e3">
+  <meta name="author" content="Amit Kumar Biswal">
+  <meta name="description" content="Explore the Ashapuri Temple Complex digital twin through guided views, site history and a field record.">
+  <title>Ashapuri Temple Complex | Heritage Digital Twins</title>
+  <link rel="icon" href="assets/temple-mark.png" type="image/png">
+  <link rel="stylesheet" href="style.css?v=welcome-1">
+  <script src="assets/ashapuri-info.js" defer></script>
+  <script src="site.js?v=exhibition-1" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-viewer-background>Skip to content</a>
+  <header class="site-header" data-viewer-background>
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html" aria-label="Heritage Digital Twins, home"><span class="temple-mark" aria-hidden="true"></span><span>Heritage <strong>Digital Twins</strong></span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="bhojpur.html">Bhojpur</a>
+        <a href="ashapuri.html" aria-current="page">Ashapuri</a>
+        <a class="nav-review" href="#contact">Project enquiries <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="monument-hero ashapuri-hero" data-viewer-background>
+      <div class="wrap monument-hero-grid">
+        <div>
+          <p class="hero-place"><span lang="hi">आशापुरी</span><span>Ashapuri, Raisen district</span></p>
+          <h1>Ashapuri<em>Temple Complex</em></h1>
+          <p class="artifact-intro">A surviving carved upright and base preserve a close view of the craftsmanship of a medieval temple-building centre.</p>
+          <div class="hero-actions"><a class="button button-earth" href="#explore" data-open-twin>Explore the digital twin <span aria-hidden="true">↓</span></a></div>
+          <dl class="hero-facts">
+            <div><dt>Site period</dt><dd>9th–12th centuries</dd></div>
+            <div><dt>Digital twin coverage</dt><dd>Carved architectural fragment</dd></div>
+          </dl>
+        </div>
+        <figure class="monument-photo"><img src="assets/ashapuri-relief.webp" alt="Carved figures with elaborate headdresses from the Ashapuri field video" width="844" height="1500" fetchpriority="high"><figcaption>Figures on the carved upright · Handheld field image</figcaption></figure>
+      </div>
+    </section>
+    <div class="exhibit-nav" data-viewer-background>
+      <nav class="wrap" aria-label="On this page"><a href="#explore">Digital twin</a><a href="#history">Site history</a><a href="#details">Field photographs</a><a href="#record">Field record</a></nav>
+    </div>
+    <section class="wrap tour-section" id="explore" aria-labelledby="viewer-title">
+      <header class="section-head" data-viewer-background>
+        <div><p class="eyebrow">Interactive digital twin</p><h2 id="viewer-title">Study the carved fragment</h2></div>
+        <p>Follow the standing figures, turn the corner to see the depth of the relief, or look down at the moulded base.</p>
+      </header>
+      <div class="tour-grid">
+        <section id="viewer-frame" class="viewer-frame" aria-label="Ashapuri carved fragment interactive viewer">
+          <div class="viewer-titlebar"><strong>Ashapuri carved fragment</strong><span>Photogrammetry</span></div>
+          <div id="controls" class="toolbar" role="group" aria-label="Model controls" hidden>
+            <div class="toolbar-actions">
+              <div class="zoom" role="group" aria-label="Zoom controls">
+                <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+                <output id="zoom-value" aria-label="Zoom level">100%</output>
+                <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              </div>
+              <button id="reset" type="button" class="tool-button">Reset view</button>
+            </div>
+            <div class="toolbar-actions">
+              
+              <button id="expand" type="button" class="tool-button expand" aria-expanded="false" aria-controls="viewer-frame">Expand view</button>
+            </div>
+          </div>
+
+          <div class="viewport" data-state="preview">
+            <canvas id="scene" data-subject="Ashapuri carved fragment" aria-label="Ashapuri carved fragment. Arrow keys rotate, plus and minus zoom, zero resets." tabindex="0" hidden></canvas>
+            
+            <img id="still" src="assets/ashapuri-front.webp" alt="Digital twin preview of Ashapuri carved fragment" width="1320" height="900" loading="lazy">
+            <div class="scene-entry" id="scene-entry">
+              <button id="start-model" class="button button-gold" type="button" data-packet="assets/ashapuri-scene.js" hidden>Load digital twin <span aria-hidden="true">↗</span></button>
+              <noscript><p>Enable JavaScript to load the digital twin.</p></noscript>
+            </div>
+            <p id="status" role="status" hidden></p>
+          </div>
+        </section>
+        <aside class="viewer-sidebar" aria-label="Digital twin guide" data-viewer-background>
+          <section class="guide" aria-labelledby="viewpoint-title">
+            <h3 id="viewpoint-title">Choose a viewpoint</h3>
+            <div class="presets" role="group" aria-label="Model viewpoints">
+            <button class="preset" type="button" data-view="front" data-note="Standing figures above the horizontal bands." aria-pressed="true"><img src="assets/ashapuri-thumb-front.webp" data-preview="assets/ashapuri-front.webp" alt="" width="192" height="126" loading="lazy"><strong>Carved face</strong></button>
+            <button class="preset" type="button" data-view="corner" data-note="Relief projects from the stone and the mouldings wrap around the corner." aria-pressed="false"><img src="assets/ashapuri-thumb-corner.webp" data-preview="assets/ashapuri-corner.webp" alt="" width="192" height="126" loading="lazy"><strong>Stone corner</strong></button>
+            <button class="preset" type="button" data-view="base" data-note="Follow the carved bands and curved ornament at the base." aria-pressed="false"><img src="assets/ashapuri-thumb-base.webp" data-preview="assets/ashapuri-base.webp" alt="" width="192" height="126" loading="lazy"><strong>Lower mouldings</strong></button>
+            </div>
+            <p class="view-note" id="view-note" aria-live="polite">Standing figures above the horizontal bands.</p>
+            <a class="details-link" href="#details">See the field photographs ↓</a>
+          </section>
+          <section class="viewer-help" aria-labelledby="viewer-help-title">
+            <h3 id="viewer-help-title">How to interact</h3>
+            <p id="help">
+              <span><strong>Rotate</strong> by dragging the model.</span>
+              <span><strong>Zoom</strong> with + / − or a two-finger pinch.</span>
+              <span><strong>Pan</strong> by holding Shift while dragging.</span>
+              <span>With the model focused, use the arrow keys to rotate and <kbd>0</kbd> to reset.</span>
+            </p>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <section class="story" id="history" aria-labelledby="history-title" data-viewer-background>
+      <div class="wrap story-grid">
+        <figure class="story-photo"><img src="assets/foliage.webp" alt="Curved ornament and a carved figure band on stone at Ashapuri" width="877" height="1560" loading="lazy"><figcaption>Lower stonework, photographed during handheld capture.</figcaption></figure>
+        <div class="story-text">
+          <p class="eyebrow">Ashapuri · Site history</p><h2 id="history-title">A centre of temple building</h2>
+          <p>About six kilometres from Bhojpur, temple remains at Ashapuri span the Pratihara and Paramara periods. Archaeologists cleared and recorded foundations and carved fragments above an old water tank, in the group often called Bhutnath.</p>
+          <p>Researchers have studied the remains of about twenty-six temples here to understand the development of temple design in central India. Scattered sculpture and architectural fragments preserve details of buildings that no longer stand.</p>
+          <p class="historical-note">The digital twin documents one carved fragment. Its original temple and the identification of the figures remain open questions.</p>
+          <p><a href="https://www.cardiff.ac.uk/research/explore/find-a-project/view/temples-of-ashapuri">Cardiff University’s Ashapuri research</a> · <a href="https://www.youtube.com/watch?v=ZdqwLuOXFGo">Adam Hardy’s conservation lecture</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap gallery-section" id="details" aria-labelledby="gallery-title" data-viewer-background>
+      <header class="section-head"><div><p class="eyebrow">Field images</p><h2 id="gallery-title">A closer look at the carving</h2></div><p>Open any still to inspect the standing figures, curved ornament and vertical mouldings from the original handheld footage.</p></header>
+      <div class="gallery">
+        <figure><a href="assets/figures.webp" data-lightbox="Standing figures" aria-label="Enlarge standing figures"><img src="assets/figures.webp" alt="Figures cut in relief and framed by ornament." width="750" height="1000" loading="lazy"></a><figcaption><strong>Standing figures</strong><span>Figures cut in relief and framed by ornament.</span></figcaption></figure>
+        <figure><a href="assets/foliage.webp" data-lightbox="Curved ornament" aria-label="Enlarge curved ornament"><img src="assets/foliage.webp" alt="Carved bands and scrolling foliage at the base." width="750" height="1000" loading="lazy"></a><figcaption><strong>Curved ornament</strong><span>Carved bands and scrolling foliage at the base.</span></figcaption></figure>
+        <figure><a href="assets/jamb.webp" data-lightbox="Vertical mouldings" aria-label="Enlarge vertical mouldings"><img src="assets/jamb.webp" alt="Carved lines and patterns along the upright." width="750" height="1000" loading="lazy"></a><figcaption><strong>Vertical mouldings</strong><span>Carved lines and patterns along the upright.</span></figcaption></figure>
+      </div>
+      <dialog id="photo-dialog" aria-labelledby="photo-title">
+        <form method="dialog" class="photo-bar"><p id="photo-title"></p><div class="photo-actions"><button id="photo-zoom" class="tool-button" type="button" aria-pressed="false">Zoom image</button><button class="tool-button">Close</button></div></form>
+        <div class="photo-scroll" id="photo-scroll"><img alt=""></div>
+      </dialog>
+    </section>
+    <section class="field-section" id="record" aria-labelledby="record-title" data-viewer-background>
+      <div class="wrap field-grid">
+        <div class="record-text">
+          <p class="eyebrow">Documentation</p><h2 id="record-title">Ashapuri field record</h2>
+          <p>One handheld video was sampled for photogrammetry. The surviving mouldings provided the reference for orienting the model.</p>
+          <dl class="field-facts">
+            <div><dt>Capture</dt><dd>21 November 2026 · Handheld video</dd></div>
+            <div><dt>Aligned frames</dt><dd>74 of 108 sampled</dd></div>
+            <div><dt>Digital twin</dt><dd><span id="ashapuri-triangles">510,359 triangles</span> · <span id="ashapuri-texture">4K texture atlas</span></dd></div>
+            <div><dt>Coverage</dt><dd>One carved upright and the recorded surfaces of its base.</dd></div>
+          </dl>
+        </div>
+        <figure class="field-photo field-render"><img src="assets/ashapuri-corner.webp" alt="The angled side of the textured Ashapuri digital twin" width="1320" height="900" loading="lazy"><figcaption>Corner view · Digital twin</figcaption></figure>
+      </div>
+    </section>
+    <section class="wrap onward" data-viewer-background><a href="index.html#explore">← Back to the collection</a><a href="bhojpur.html">Continue to Bhojeshwar Mahadev Temple →</a></section>
+    <script id="scene-config" type="application/json"></script>
+    <script id="geometry" type="application/octet-stream"></script>
+    <script id="texture" type="application/octet-stream"></script>
+  </main>
+  <footer class="site-footer" data-viewer-background>
+    <section class="wrap contact-block" id="contact" aria-labelledby="contact-title">
+      <div>
+        <p class="eyebrow">Project enquiries</p>
+        <h2 id="contact-title">Bring any heritage site online.</h2>
+        <p>Work with Amit Kumar Biswal on field capture, heritage digital twins, artifact digitisation or an interactive exhibition.</p>
+      </div>
+      <div class="contact-links">
+            <a href="mailto:amitbiswal.academia@gmail.com?subject=Heritage%20digital%20twin%20project%20enquiry"><span class="contact-icon" aria-hidden="true">✉</span><span><strong>Email Amit</strong><small>amitbiswal.academia@gmail.com</small></span><span class="link-arrow" aria-hidden="true">↗</span></a>
+        <a href="tel:+917008533101"><span class="contact-icon" aria-hidden="true">☎</span><span><strong>Call Amit</strong><small>+91 70085 33101</small></span><span class="link-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <div class="wrap footer-main">
+      <div><h3>Amit Kumar Biswal</h3><p>Cartography, field capture and 3D heritage documentation</p></div>
+      <div>
+        <h3>Official visitor information</h3>
+        <div class="tourism-logos">
+          <a href="https://www.incredibleindia.gov.in/en/madhya-pradesh/bhopal/bhojeshwar-temple" aria-label="Incredible India visitor information"><img class="india-logo" src="assets/incredible-india.svg" alt="Incredible India" width="387" height="72"></a>
+          <a href="https://www.mptourism.com/bhojpur-ancient-shiva-temple-near-bhopal.html" aria-label="Madhya Pradesh Tourism visitor information"><img class="mp-logo" src="assets/mp-tourism.webp" alt="Madhya Pradesh Tourism" width="208" height="226"></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap footer-bottom"><p>© 2026 Amit Kumar Biswal. Original field imagery and 3D reconstructions.</p><p>Independent heritage documentation</p><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>
